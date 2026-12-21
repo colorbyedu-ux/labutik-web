@@ -1,44 +1,107 @@
-async function startShowreel(){
-  const stage = document.getElementById("video-stage");
-  const label = document.getElementById("project-label");
-  try {
-    const response = await fetch("/api/videos");
-    if (!response.ok) throw new Error("Vimeo no disponible");
-    const videos = await response.json();
-    const usable = Array.isArray(videos) ? videos.map(video => {
-      const match = String(video.url || "").match(/vimeo\.com\/(?:video\/)?(\d+)/);
-      return match ? {...video, id: match[1]} : null;
-    }).filter(Boolean) : [];
-    if (!usable.length) {
-      stage.innerHTML = "";
-      label.textContent = "MADRID · WORLDWIDE";
-      return;
-    }
-    let current = 0;
-    function showVideo(index) {
-      const video = usable[index];
-      const layer = document.createElement("div");
-      layer.className = "video-layer";
-      const iframe = document.createElement("iframe");
-      iframe.src = `https://player.vimeo.com/video/${video.id}?background=1&autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0&autopause=0`;
-      iframe.allow = "autoplay; fullscreen; picture-in-picture";
-      iframe.title = "Vídeo de LABUTIK";
-      layer.appendChild(iframe);
-      stage.appendChild(layer);
-      requestAnimationFrame(() => layer.classList.add("active"));
-      label.textContent = (video.title || "LABUTIK").toUpperCase();
-      const old = stage.querySelectorAll(".video-layer:not(:last-child)");
-      setTimeout(() => old.forEach(item => item.remove()), 1700);
-    }
-    showVideo(current);
-    if (usable.length > 1) {
-      setInterval(() => {
-        current = (current + 1) % usable.length;
-        showVideo(current);
-      }, 18000);
-    }
-  } catch (error) {
-    label.textContent = "MADRID · WORLDWIDE";
+let videos = [];
+let reelTimer = null;
+let reelIndex = 0;
+
+async function loadVideos() {
+  const response = await fetch("/api/videos");
+  if (!response.ok) throw new Error("No se pudieron cargar los vídeos");
+  const data = await response.json();
+  return Array.isArray(data) ? data : [];
+}
+
+function vimeoId(url) {
+  const match = String(url || "").match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  return match ? match[1] : null;
+}
+
+function startShowreel(items) {
+  const stage = document.getElementById("showreel");
+  const usable = items.filter(item => vimeoId(item.url));
+  if (!usable.length) {
+    document.getElementById("hero-error").hidden = false;
+    return;
+  }
+  function showNext() {
+    const item = usable[reelIndex % usable.length];
+    const id = vimeoId(item.url);
+    const layer = document.createElement("div");
+    layer.className = "reel-layer";
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://player.vimeo.com/video/${id}?background=1&autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0&autopause=0`;
+    iframe.allow = "autoplay; fullscreen; picture-in-picture";
+    iframe.title = "Showreel LABUTIK";
+    layer.appendChild(iframe);
+    stage.appendChild(layer);
+    requestAnimationFrame(() => layer.classList.add("visible"));
+    const previous = stage.querySelectorAll(".reel-layer:not(:last-child)");
+    setTimeout(() => previous.forEach(node => node.remove()), 1800);
+    reelIndex = (reelIndex + 1) % usable.length;
+    document.getElementById("reel-status").textContent = `SHOWREEL · ${String(reelIndex).padStart(2,"0")}/${String(usable.length).padStart(2,"0")}`;
+  }
+  showNext();
+  if (usable.length > 1) reelTimer = setInterval(showNext, 18000);
+}
+
+function renderFilms(items) {
+  const grid = document.getElementById("film-grid");
+  const usable = items.filter(item => vimeoId(item.url));
+  if (!usable.length) {
+    grid.innerHTML = '<p class="loading">No se han encontrado vídeos.</p>';
+    return;
+  }
+  grid.innerHTML = "";
+  usable.forEach(item => {
+    const card = document.createElement("article");
+    card.className = "film-card";
+    const link = document.createElement("a");
+    link.className = "film-thumb";
+    link.href = item.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    const img = document.createElement("img");
+    img.src = item.thumbnail || "";
+    img.alt = item.title || "Proyecto LABUTIK";
+    img.loading = "lazy";
+    const play = document.createElement("span");
+    play.className = "play-mark";
+    play.textContent = "▶";
+    link.append(img, play);
+    const title = document.createElement("h3");
+    title.className = "film-title";
+    title.textContent = item.title || "Proyecto LABUTIK";
+    card.append(link, title);
+    grid.appendChild(card);
+  });
+}
+
+function setupNavigation() {
+  document.querySelectorAll("[data-page]").forEach(link => {
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      const page = link.dataset.page;
+      document.querySelectorAll(".page").forEach(section => {
+        section.classList.toggle("active-page", section.id === page);
+      });
+      document.querySelectorAll(".nav-link").forEach(nav => {
+        nav.classList.toggle("active", nav.dataset.page === page);
+      });
+      history.replaceState(null, "", page === "home" ? "#home" : "#films");
+      window.scrollTo(0, 0);
+    });
+  });
+  if (location.hash === "#films") {
+    document.querySelector('[data-page="films"]').click();
   }
 }
-startShowreel();
+
+(async function init() {
+  setupNavigation();
+  try {
+    videos = await loadVideos();
+    startShowreel(videos);
+    renderFilms(videos);
+  } catch (error) {
+    document.getElementById("hero-error").hidden = false;
+    document.getElementById("film-grid").innerHTML = '<p class="loading">No se han podido cargar los proyectos. Comprueba la conexión con Vimeo.</p>';
+  }
+})();

@@ -11,7 +11,7 @@ export default async function handler(req, res) {
       title: v.name || "Untitled",
       url: v.link,
       thumbnail: (v.pictures?.sizes || []).slice(-1)[0]?.link || ""
-    })).filter(v => v.url && v.thumbnail);
+    })).filter(v => v.url);
     res.setHeader("Cache-Control", "s-maxage=300, stale-while-revalidate=600");
     return res.status(200).json(videos);
   } catch {

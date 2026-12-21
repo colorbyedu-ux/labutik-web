@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="LABUTIK — Audiovisual production. Visual stories, films and moving images.">
+  <meta name="description" content="LABUTIK — Audiovisual production">
   <title>LABUTIK® — Audiovisual Production</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,23 +11,38 @@
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <main class="hero">
-    <div class="video-stage" id="video-stage" aria-hidden="true"></div>
-    <div class="hero-shade"></div>
-    <header class="topbar">
-      <a class="wordmark" href="/">LABUTIK<span>®</span></a>
-      <span class="descriptor">AUDIOVISUAL PRODUCTION</span>
-      <a class="contact" href="mailto:hola@labutik.com">CONTACT ↗</a>
-    </header>
-    <div class="hero-copy">
-      <p class="eyebrow">INDEPENDENT CREATIVE PRODUCTION · MADRID</p>
-      <h1>LABUTIK<span>®</span></h1>
-      <p class="hero-sub">FILM · CONTENT · PRODUCTION</p>
-      <a class="round-link" href="mailto:hola@labutik.com">LET’S CREATE SOMETHING <span>↗</span></a>
-    </div>
-    <div class="hero-foot"><span>AUDIOVISUAL PRODUCTION</span><span id="project-label">MADRID · WORLDWIDE</span></div>
-    <div class="sound-note">SHOWREEL · SOUND OFF</div>
+  <header class="topbar">
+    <a class="wordmark" href="#home" data-page="home">LABUTIK<span>®</span></a>
+    <nav aria-label="Navegación principal">
+      <a href="#home" data-page="home" class="nav-link active">PORTADA</a>
+      <a href="#films" data-page="films" class="nav-link">FILMS</a>
+      <a href="mailto:hola@labutik.com" class="nav-link">CONTACTO ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="page active-page">
+      <div id="showreel" class="showreel" aria-hidden="true"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="eyebrow">INDEPENDENT CREATIVE PRODUCTION</p>
+        <h1>LABUTIK<span>®</span></h1>
+        <p class="tagline">FILM · CONTENT · PRODUCTION</p>
+      </div>
+      <div class="hero-bottom"><span>MADRID · WORLDWIDE</span><span id="reel-status">SHOWREEL</span></div>
+      <div id="hero-error" class="hero-error" hidden>Estamos preparando el showreel.</div>
+    </section>
+
+    <section id="films" class="page films-page">
+      <div class="films-heading">
+        <p class="eyebrow">SELECTED WORKS</p>
+        <h2>FILMS<span>®</span></h2>
+        <p class="films-intro">Una selección de proyectos audiovisuales de LABUTIK.</p>
+      </div>
+      <div id="film-grid" class="film-grid"><p class="loading">Cargando proyectos…</p></div>
+    </section>
   </main>
+
   <script src="/app.js"></script>
 </body>
 </html>
