@@ -63,7 +63,7 @@ function renderFilms(items) {
 
   grid.innerHTML = "";
 
-  usable.forEach((item, index) => {
+  usable.forEach(item => {
     const id = vimeoId(item.url);
     const card = document.createElement("article");
     card.className = "film-card";
@@ -73,46 +73,29 @@ function renderFilms(items) {
     link.href = item.url;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
+    link.style.position = "relative";
 
-    const img = document.createElement("img");
-    img.src = item.thumbnail || "";
-    img.alt = item.title || "Proyecto LABUTIK";
-    img.loading = "lazy";
+    const width = Number(item.width) || 16;
+    const height = Number(item.height) || 9;
+    link.style.aspectRatio = `${width} / ${height}`;
 
-    const shouldPlay = index % 3 === 0;
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://player.vimeo.com/video/${id}?background=1&autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0&autopause=0`;
+    iframe.allow = "autoplay; fullscreen; picture-in-picture";
+    iframe.loading = "lazy";
+    iframe.title = item.title || "Proyecto LABUTIK";
 
-    if (shouldPlay) {
-      const width = Number(item.width) || 16;
-      const height = Number(item.height) || 9;
-      link.style.aspectRatio = `${width} / ${height}`;
-      link.style.position = "relative";
+    iframe.style.cssText =
+      "position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;";
 
-      const iframe = document.createElement("iframe");
-      iframe.src = `https://player.vimeo.com/video/${id}?background=1&autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0`;
-      iframe.allow = "autoplay; fullscreen; picture-in-picture";
-      iframe.loading = "lazy";
-      iframe.title = item.title || "Proyecto LABUTIK";
-      iframe.style.cssText =
-        "position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;";
-
-      link.appendChild(img);
-      link.appendChild(iframe);
-
-    } else {
-      link.style.aspectRatio = "auto";
-      img.style.width = "100%";
-      img.style.height = "auto";
-      img.style.objectFit = "contain";
-      img.style.display = "block";
-
-      link.appendChild(img);
-    }
+    card.appendChild(link);
+    link.appendChild(iframe);
 
     const title = document.createElement("h3");
     title.className = "film-title";
     title.textContent = item.title || "Proyecto LABUTIK";
 
-    card.append(link, title);
+    card.appendChild(title);
     grid.appendChild(card);
   });
 }
