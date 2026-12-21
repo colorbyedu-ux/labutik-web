@@ -45,7 +45,7 @@ function startShowreel(items) {
     reelIndex = (reelIndex + 1) % usable.length;
 
     document.getElementById("reel-status").textContent =
-      `SHOWREEL · ${String(reelIndex).padStart(2,"0")}/${String(usable.length).padStart(2,"0")}`;
+      `SHOWREEL · ${String(reelIndex).padStart(2, "0")}/${String(usable.length).padStart(2, "0")}`;
   }
 
   showNext();
@@ -70,11 +70,6 @@ function renderFilms(items) {
 
     const link = document.createElement("a");
     link.className = "film-thumb";
-
-    const width = Number(item.width) || 16;
-    const height = Number(item.height) || 9;
-    link.style.aspectRatio = `${width} / ${height}`;
-
     link.href = item.url;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
@@ -84,29 +79,33 @@ function renderFilms(items) {
     img.alt = item.title || "Proyecto LABUTIK";
     img.loading = "lazy";
 
-    link.appendChild(img);
-
-    // Algunos proyectos se reproducen automáticamente y sin sonido.
-    // Los demás permanecen como imágenes fijas.
     const shouldPlay = index % 3 === 0;
 
     if (shouldPlay) {
+      const width = Number(item.width) || 16;
+      const height = Number(item.height) || 9;
+      link.style.aspectRatio = `${width} / ${height}`;
+      link.style.position = "relative";
+
       const iframe = document.createElement("iframe");
       iframe.src = `https://player.vimeo.com/video/${id}?background=1&autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0`;
       iframe.allow = "autoplay; fullscreen; picture-in-picture";
       iframe.loading = "lazy";
       iframe.title = item.title || "Proyecto LABUTIK";
-
       iframe.style.cssText =
         "position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;";
 
-      link.style.position = "relative";
+      link.appendChild(img);
       link.appendChild(iframe);
+
     } else {
-      const play = document.createElement("span");
-      play.className = "play-mark";
-      play.textContent = "▶";
-      link.appendChild(play);
+      link.style.aspectRatio = "auto";
+      img.style.width = "100%";
+      img.style.height = "auto";
+      img.style.objectFit = "contain";
+      img.style.display = "block";
+
+      link.appendChild(img);
     }
 
     const title = document.createElement("h3");
