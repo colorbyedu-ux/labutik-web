@@ -196,28 +196,6 @@ h1 span {
   padding: 125px 5vw 90px;
 }
 
-.films-heading {
-  margin-bottom: 65px;
-}
-
-.films-heading h2 {
-  font: 600 clamp(65px,10vw,130px)/.9 "Space Grotesk";
-  letter-spacing: -.08em;
-  margin: 20px 0;
-}
-
-.films-heading h2 span {
-  font-size: .13em;
-  vertical-align: top;
-  letter-spacing: 0;
-}
-
-.films-intro {
-  font-size: 12px;
-  color: #aaa;
-  letter-spacing: .3px;
-}
-
 /* CUADRÍCULA DE VÍDEOS */
 
 .film-grid {
@@ -233,7 +211,7 @@ h1 span {
   margin-top: 0 !important;
 }
 
-/* CAJAS ADAPTADAS A CADA VÍDEO */
+/* CAJAS DE VÍDEOS */
 
 .film-thumb {
   display: block;
@@ -242,8 +220,6 @@ h1 span {
   background: #000000;
   overflow: hidden;
 }
-
-/* MINIATURAS COMPLETAS */
 
 .film-thumb img {
   width: 100%;
@@ -265,12 +241,14 @@ h1 span {
   display: none;
 }
 
-/* TÍTULOS */
+/* NOMBRES DE LOS VÍDEOS CENTRADOS */
 
 .film-title {
+  width: 100%;
   font-size: 12px;
   letter-spacing: .4px;
   margin: 13px 0 0;
+  text-align: center;
 }
 
 .loading {
@@ -312,10 +290,6 @@ h1 span {
   .works-page,
   .films-page {
     padding: 110px 6vw 55px;
-  }
-
-  .films-heading {
-    margin-bottom: 40px;
   }
 
   .film-grid {
