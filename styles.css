@@ -68,7 +68,7 @@ h1 span{font-size:.12em;vertical-align:top;letter-spacing:0;margin-left:8px}
   display:block;
   position:relative;
   aspect-ratio:16/9 !important;
-  background:#171717;
+ background:#000000;
   overflow:hidden
 }
 .film-card:nth-child(3n+2) .film-thumb{aspect-ratio:4/5}
