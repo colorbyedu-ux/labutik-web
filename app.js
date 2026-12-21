@@ -70,6 +70,11 @@ function renderFilms(items) {
 
     const link = document.createElement("a");
     link.className = "film-thumb";
+
+    const width = Number(item.width) || 16;
+    const height = Number(item.height) || 9;
+    link.style.aspectRatio = `${width} / ${height}`;
+
     link.href = item.url;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
