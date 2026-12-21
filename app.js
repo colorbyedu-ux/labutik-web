@@ -1,21 +1,44 @@
-async function loadVideos(){
-  const grid=document.getElementById("video-grid");
-  const note=document.getElementById("video-note");
-  try{
-    const response=await fetch("/api/videos");
-    if(!response.ok) throw new Error("No se pudo consultar Vimeo");
-    const videos=await response.json();
-    if(!Array.isArray(videos)||videos.length===0){grid.innerHTML='<p class="loading">Todavía no hay vídeos públicos disponibles.</p>';return;}
-    grid.innerHTML=videos.map(video=>`
-      <a class="video-card" href="${video.url}" target="_blank" rel="noopener">
-        <div class="thumb"><img src="${video.thumbnail}" alt="" loading="lazy"><span class="play">▶</span></div>
-        <div class="video-title"><span>${escapeHtml(video.title)}</span><span>↗</span></div>
-      </a>`).join("");
-    note.textContent="Proyectos públicos de Vimeo · LABUTIK";
-  }catch(error){
-    grid.innerHTML='<p class="loading">La galería de Vimeo estará disponible cuando configuremos la conexión segura.</p>';
-    note.textContent="No se ha podido cargar Vimeo todavía.";
+async function startShowreel(){
+  const stage = document.getElementById("video-stage");
+  const label = document.getElementById("project-label");
+  try {
+    const response = await fetch("/api/videos");
+    if (!response.ok) throw new Error("Vimeo no disponible");
+    const videos = await response.json();
+    const usable = Array.isArray(videos) ? videos.map(video => {
+      const match = String(video.url || "").match(/vimeo\.com\/(?:video\/)?(\d+)/);
+      return match ? {...video, id: match[1]} : null;
+    }).filter(Boolean) : [];
+    if (!usable.length) {
+      stage.innerHTML = "";
+      label.textContent = "MADRID · WORLDWIDE";
+      return;
+    }
+    let current = 0;
+    function showVideo(index) {
+      const video = usable[index];
+      const layer = document.createElement("div");
+      layer.className = "video-layer";
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://player.vimeo.com/video/${video.id}?background=1&autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0&autopause=0`;
+      iframe.allow = "autoplay; fullscreen; picture-in-picture";
+      iframe.title = "Vídeo de LABUTIK";
+      layer.appendChild(iframe);
+      stage.appendChild(layer);
+      requestAnimationFrame(() => layer.classList.add("active"));
+      label.textContent = (video.title || "LABUTIK").toUpperCase();
+      const old = stage.querySelectorAll(".video-layer:not(:last-child)");
+      setTimeout(() => old.forEach(item => item.remove()), 1700);
+    }
+    showVideo(current);
+    if (usable.length > 1) {
+      setInterval(() => {
+        current = (current + 1) % usable.length;
+        showVideo(current);
+      }, 18000);
+    }
+  } catch (error) {
+    label.textContent = "MADRID · WORLDWIDE";
   }
 }
-function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-loadVideos();
+startShowreel();
