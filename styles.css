@@ -1,4 +1,3 @@
-
 * {
   box-sizing: border-box;
 }
@@ -197,11 +196,11 @@ h1 span {
   padding: 125px 5vw 90px;
 }
 
-/* CUADRÍCULA */
+/* CUADRÍCULA DE VÍDEOS */
 
 .film-grid {
   display: grid;
-  grid-template-columns: repeat(5,minmax(0,1fr));
+  grid-template-columns: repeat(4,minmax(0,1fr));
   gap: 65px 22px;
   align-items: start;
 }
@@ -212,7 +211,7 @@ h1 span {
   margin-top: 0 !important;
 }
 
-/* MINIATURAS */
+/* CAJAS DE VÍDEOS */
 
 .film-thumb {
   display: block;
@@ -224,25 +223,12 @@ h1 span {
 
 .film-thumb img {
   width: 100%;
-  height: auto;
+  height: 100%;
   object-fit: contain;
   display: block;
   transition: transform .8s ease;
   filter: brightness(.88);
 }
-
-/* REPRODUCTORES VIMEO */
-
-.film-thumb iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  pointer-events: none;
-}
-
-/* HOVER */
 
 .film-card:hover .film-thumb img {
   transform: scale(1.035);
@@ -255,7 +241,7 @@ h1 span {
   display: none;
 }
 
-/* TÍTULOS */
+/* NOMBRES DE LOS VÍDEOS CENTRADOS */
 
 .film-title {
   width: 100%;
@@ -268,14 +254,6 @@ h1 span {
 .loading {
   font-size: 12px;
   color: #aaa;
-}
-
-/* TABLET */
-
-@media(max-width:1000px) and (min-width:701px) {
-  .film-grid {
-    grid-template-columns: repeat(3,minmax(0,1fr));
-  }
 }
 
 /* MÓVILES */
