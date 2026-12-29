@@ -279,4 +279,42 @@ h1 span {
   .film-title {
     font-size: 11px;
   }
+}/* NUEVA IDENTIDAD LaButiK */
+
+.wordmark {
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.015em;
+}
+
+.hero-content h1 {
+  font-family: 'Jost', sans-serif;
+  font-size: clamp(110px, 17vw, 245px);
+  font-weight: 200;
+  letter-spacing: -0.055em;
+  color: #f1ede5;
+}
+
+.hero-content h1 span {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 0.09em;
+  vertical-align: top;
+}
+
+.tagline {
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.45em;
+  color: #aaa49a;
+}
+
+@media (max-width: 600px) {
+  .hero-content h1 {
+    font-size: clamp(65px, 16vw, 115px);
+  }
+
+  .tagline {
+    letter-spacing: 0.25em;
+  }
 }
