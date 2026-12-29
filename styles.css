@@ -1,3 +1,4 @@
+
 * {
   box-sizing: border-box;
 }
@@ -200,8 +201,8 @@ h1 span {
 
 .film-grid {
   display: grid;
-  grid-template-columns: repeat(4,minmax(0,1fr));
-  gap: 65px 22px;
+  grid-template-columns: repeat(6,minmax(0,1fr));
+  gap: 65px 16px;
   align-items: start;
 }
 
@@ -254,6 +255,14 @@ h1 span {
 .loading {
   font-size: 12px;
   color: #aaa;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+  .film-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
 }
 
 /* MÓVILES */
