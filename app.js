@@ -84,6 +84,7 @@ function renderFilms(items) {
     link.appendChild(img);
 
     let iframe = null;
+    let hovered = false;
 
     function playVideo() {
       if (iframe) return;
@@ -105,10 +106,35 @@ function renderFilms(items) {
       }
     }
 
-    card.addEventListener("mouseenter", playVideo);
-    card.addEventListener("mouseleave", stopVideo);
-    card.addEventListener("focusin", playVideo);
-    card.addEventListener("focusout", stopVideo);
+    function updateRandomState() {
+      if (hovered) {
+        playVideo();
+      } else if (Math.random() < 0.35) {
+        playVideo();
+      } else {
+        stopVideo();
+      }
+    }
+
+    card.addEventListener("mouseenter", () => {
+      hovered = true;
+      playVideo();
+    });
+
+    card.addEventListener("mouseleave", () => {
+      hovered = false;
+      updateRandomState();
+    });
+
+    card.addEventListener("focusin", () => {
+      hovered = true;
+      playVideo();
+    });
+
+    card.addEventListener("focusout", () => {
+      hovered = false;
+      updateRandomState();
+    });
 
     const title = document.createElement("h3");
     title.className = "film-title";
@@ -117,6 +143,11 @@ function renderFilms(items) {
     card.appendChild(link);
     card.appendChild(title);
     grid.appendChild(card);
+
+    // Cada vídeo participa en la selección aleatoria.
+    if (Math.random() < 0.35) {
+      playVideo();
+    }
   });
 }
 
