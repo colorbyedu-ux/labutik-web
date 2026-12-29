@@ -1,4 +1,4 @@
-
+```css
 * {
   box-sizing: border-box;
 }
@@ -25,7 +25,6 @@ a {
 }
 
 /* NAVEGACIÓN */
-
 .topbar {
   height: 78px;
   position: fixed;
@@ -88,7 +87,6 @@ nav {
 }
 
 /* PORTADA */
-
 #home {
   height: 100svh;
   min-height: 550px;
@@ -201,7 +199,7 @@ h1 span {
 
 .film-grid {
   display: grid;
-  grid-template-columns: repeat(5,minmax(0,1fr));
+  grid-template-columns: repeat(6,minmax(0,1fr));
   gap: 65px 16px;
   align-items: start;
 }
@@ -318,3 +316,4 @@ h1 span {
     font-size: 8px;
   }
 }
+```
