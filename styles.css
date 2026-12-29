@@ -201,53 +201,63 @@ h1 span {
 
 .film-grid {
   display: grid;
-  grid-template-columns: repeat(6,minmax(0,1fr));
-  gap: 70px 18px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 76px 22px;
   align-items: start;
   counter-reset: film;
-  padding: 0 7%;
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 0 4%;
 }
 
 .film-card {
   min-width: 0;
-  grid-column: span 2;
-  margin-top: 0;
   counter-increment: film;
 }
 
-/* DISTRIBUCIÓN ASIMÉTRICA */
+/* DISTRIBUCIÓN */
 
-.film-card:nth-child(6n+1) {
-  grid-column: span 2;
+.film-card:nth-child(8n+1) {
+  grid-column: 2 / span 4;
   margin-top: 0;
 }
 
-.film-card:nth-child(6n+2) {
-  grid-column: span 2;
-  margin-top: 75px;
+.film-card:nth-child(8n+2) {
+  grid-column: 8 / span 3;
+  margin-top: 100px;
 }
 
-.film-card:nth-child(6n+3) {
-  grid-column: span 2;
-  margin-top: 25px;
-}
-
-.film-card:nth-child(6n+4) {
-  grid-column: span 3;
-  margin-top: 35px;
-}
-
-.film-card:nth-child(6n+5) {
-  grid-column: span 3;
-  margin-top: 105px;
-}
-
-.film-card:nth-child(6n+6) {
-  grid-column: span 2;
+.film-card:nth-child(8n+3) {
+  grid-column: 3 / span 3;
   margin-top: 20px;
 }
 
-/* CAJAS DE VÍDEOS */
+.film-card:nth-child(8n+4) {
+  grid-column: 7 / span 4;
+  margin-top: 110px;
+}
+
+.film-card:nth-child(8n+5) {
+  grid-column: 1 / span 3;
+  margin-top: 40px;
+}
+
+.film-card:nth-child(8n+6) {
+  grid-column: 6 / span 3;
+  margin-top: 0;
+}
+
+.film-card:nth-child(8n+7) {
+  grid-column: 10 / span 3;
+  margin-top: 90px;
+}
+
+.film-card:nth-child(8n+8) {
+  grid-column: 4 / span 4;
+  margin-top: 30px;
+}
+
+/* MINIATURAS */
 
 .film-thumb {
   display: block;
@@ -264,15 +274,15 @@ h1 span {
   border: 0;
 }
 
-/* TÍTULOS Y NUMERACIÓN */
+/* TÍTULOS */
 
 .film-title {
   width: 100%;
-  font-size: 10px;
+  font-size: 9px;
   line-height: 1.4;
-  letter-spacing: .8px;
+  letter-spacing: 1px;
   font-weight: 500;
-  margin: 0 0 10px;
+  margin: 0 0 11px;
   text-align: left;
   text-transform: uppercase;
 }
@@ -280,8 +290,8 @@ h1 span {
 .film-title::before {
   content: counter(film, decimal-leading-zero);
   display: inline-block;
-  margin-right: 18px;
-  color: #aaa;
+  margin-right: 14px;
+  color: #888;
 }
 
 .loading {
@@ -294,37 +304,34 @@ h1 span {
 @media (max-width: 1000px) {
 
   .film-grid {
-    grid-template-columns: repeat(3,minmax(0,1fr));
-    gap: 55px 16px;
-    padding: 0 3%;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 55px 18px;
+    padding: 0 2%;
   }
 
   .film-card:nth-child(n) {
-    grid-column: span 1;
+    grid-column: span 3;
     margin-top: 0;
   }
 
-  .film-card:nth-child(4n+1) {
-    grid-column: span 2;
-  }
-
   .film-card:nth-child(4n+2) {
-    margin-top: 55px;
+    margin-top: 65px;
   }
 
   .film-card:nth-child(4n+3) {
-    margin-top: 15px;
+    grid-column: 2 / span 3;
+    margin-top: 25px;
   }
 
   .film-card:nth-child(4n+4) {
-    grid-column: span 2;
-    margin-top: 40px;
+    grid-column: 4 / span 3;
+    margin-top: 65px;
   }
 }
 
-/* MÓVILES */
+/* MÓVIL */
 
-@media(max-width:700px) {
+@media (max-width: 700px) {
 
   .topbar {
     height: 68px;
@@ -364,14 +371,13 @@ h1 span {
     padding: 0;
   }
 
-  .film-card,
   .film-card:nth-child(n) {
     grid-column: 1;
     margin-top: 0;
   }
 
   .film-title {
-    font-size: 10px;
+    font-size: 9px;
     margin-bottom: 9px;
   }
 
