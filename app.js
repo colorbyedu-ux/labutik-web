@@ -1,3 +1,4 @@
+
 let videos = [];
 let reelTimer = null;
 let reelIndex = 0;
@@ -73,28 +74,47 @@ function renderFilms(items) {
     link.href = item.url;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    link.style.position = "relative";
 
-    const width = Number(item.width) || 16;
-    const height = Number(item.height) || 9;
-    link.style.aspectRatio = `${width} / ${height}`;
+    const img = document.createElement("img");
+    img.src = item.thumbnail || "";
+    img.alt = item.title || "Proyecto LABUTIK";
+    img.loading = "lazy";
+    img.style.cssText = "width:100%;height:auto;display:block;object-fit:contain;";
 
-    const iframe = document.createElement("iframe");
-    iframe.src = `https://player.vimeo.com/video/${id}?background=1&autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0&autopause=0`;
-    iframe.allow = "autoplay; fullscreen; picture-in-picture";
-    iframe.loading = "lazy";
-    iframe.title = item.title || "Proyecto LABUTIK";
+    link.appendChild(img);
 
-    iframe.style.cssText =
-      "position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;";
+    let iframe = null;
 
-    card.appendChild(link);
-    link.appendChild(iframe);
+    function playVideo() {
+      if (iframe) return;
+
+      iframe = document.createElement("iframe");
+      iframe.src = `https://player.vimeo.com/video/${id}?background=1&autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0&autopause=0`;
+      iframe.allow = "autoplay; fullscreen; picture-in-picture";
+      iframe.title = item.title || "Proyecto LABUTIK";
+      iframe.style.cssText =
+        "position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;";
+
+      link.appendChild(iframe);
+    }
+
+    function stopVideo() {
+      if (iframe) {
+        iframe.remove();
+        iframe = null;
+      }
+    }
+
+    card.addEventListener("mouseenter", playVideo);
+    card.addEventListener("mouseleave", stopVideo);
+    card.addEventListener("focusin", playVideo);
+    card.addEventListener("focusout", stopVideo);
 
     const title = document.createElement("h3");
     title.className = "film-title";
     title.textContent = item.title || "Proyecto LABUTIK";
 
+    card.appendChild(link);
     card.appendChild(title);
     grid.appendChild(card);
   });
