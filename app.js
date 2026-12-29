@@ -1,4 +1,3 @@
-
 let videos = [];
 let reelTimer = null;
 let reelIndex = 0;
@@ -13,10 +12,6 @@ async function loadVideos() {
 function vimeoId(url) {
   const match = String(url || "").match(/vimeo\.com\/(?:video\/)?(\d+)/);
   return match ? match[1] : null;
-}
-
-function vimeoPlayerUrl(id) {
-  return `https://player.vimeo.com/video/${id}?autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0&autopause=0&playsinline=1`;
 }
 
 function startShowreel(items) {
@@ -78,79 +73,30 @@ function renderFilms(items) {
     link.href = item.url;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
+    link.style.position = "relative";
 
-    const img = document.createElement("img");
-    img.src = item.thumbnail || "";
-    img.alt = item.title || "Proyecto LABUTIK";
-    img.loading = "lazy";
-    img.style.cssText = "width:100%;height:auto;display:block;object-fit:contain;";
+    const width = Number(item.width) || 16;
+    const height = Number(item.height) || 9;
+    link.style.aspectRatio = `${width} / ${height}`;
 
-    link.appendChild(img);
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://player.vimeo.com/video/${id}?background=1&autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0&autopause=0`;
+    iframe.allow = "autoplay; fullscreen; picture-in-picture";
+    iframe.loading = "lazy";
+    iframe.title = item.title || "Proyecto LABUTIK";
 
-    let iframe = null;
-    let hovered = false;
+    iframe.style.cssText =
+      "position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;";
 
-    function playVideo() {
-      if (iframe) return;
-
-      iframe = document.createElement("iframe");
-      iframe.src = vimeoPlayerUrl(id);
-      iframe.allow = "autoplay; fullscreen; picture-in-picture";
-      iframe.title = item.title || "Proyecto LABUTIK";
-      iframe.style.cssText =
-        "position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;background:#000;";
-
-      link.appendChild(iframe);
-    }
-
-    function stopVideo() {
-      if (iframe) {
-        iframe.remove();
-        iframe = null;
-      }
-    }
-
-    function updateRandomState() {
-      if (hovered) {
-        playVideo();
-      } else if (Math.random() < 0.35) {
-        playVideo();
-      } else {
-        stopVideo();
-      }
-    }
-
-    card.addEventListener("mouseenter", () => {
-      hovered = true;
-      playVideo();
-    });
-
-    card.addEventListener("mouseleave", () => {
-      hovered = false;
-      updateRandomState();
-    });
-
-    card.addEventListener("focusin", () => {
-      hovered = true;
-      playVideo();
-    });
-
-    card.addEventListener("focusout", () => {
-      hovered = false;
-      updateRandomState();
-    });
+    card.appendChild(link);
+    link.appendChild(iframe);
 
     const title = document.createElement("h3");
     title.className = "film-title";
     title.textContent = item.title || "Proyecto LABUTIK";
 
-    card.appendChild(link);
     card.appendChild(title);
     grid.appendChild(card);
-
-    if (Math.random() < 0.35) {
-      playVideo();
-    }
   });
 }
 
@@ -192,4 +138,3 @@ function setupNavigation() {
       '<p class="loading">No se han podido cargar los proyectos. Comprueba la conexión con Vimeo.</p>';
   }
 })();
-
