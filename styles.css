@@ -212,7 +212,7 @@ h1 span {
   margin-top: 0 !important;
 }
 
-/* CAJAS DE VÍDEOS */
+/* MINIATURAS */
 
 .film-thumb {
   display: block;
@@ -231,7 +231,7 @@ h1 span {
   filter: brightness(.88);
 }
 
-/* REPRODUCCIÓN */
+/* REPRODUCTORES VIMEO */
 
 .film-thumb iframe {
   position: absolute;
@@ -255,7 +255,7 @@ h1 span {
   display: none;
 }
 
-/* NOMBRES CENTRADOS */
+/* TÍTULOS */
 
 .film-title {
   width: 100%;
