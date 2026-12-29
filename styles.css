@@ -25,6 +25,7 @@ a {
 }
 
 /* NAVEGACIÓN */
+
 .topbar {
   height: 78px;
   position: fixed;
@@ -87,6 +88,7 @@ nav {
 }
 
 /* PORTADA */
+
 #home {
   height: 100svh;
   min-height: 550px;
@@ -240,14 +242,18 @@ h1 span {
   display: none;
 }
 
-/* NOMBRES DE LOS VÍDEOS CENTRADOS */
+/* NOMBRES DE LOS VÍDEOS */
 
 .film-title {
   width: 100%;
-  font-size: 12px;
-  letter-spacing: .4px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: .5px;
   margin: 13px 0 0;
   text-align: center;
+  text-transform: uppercase;
 }
 
 .loading {
@@ -308,6 +314,10 @@ h1 span {
   .film-card:nth-child(n) {
     grid-column: 1;
     margin-top: 0;
+  }
+
+  .film-title {
+    font-size: 11px;
   }
 
   .hero-bottom {
