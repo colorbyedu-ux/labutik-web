@@ -9,16 +9,19 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=GFS+Didot&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=GFS+Didot&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/styles.css">
 </head>
 
 <body>
   <header class="topbar">
-    <a class="wordmark" href="#works" data-page="works"><span class="logo-la">La</span><span class="logo-butik">BuTiK</span></a>
+    <a class="wordmark" href="#home" data-page="home">
+      <span class="logo-la">La</span><span class="logo-butik">BuTiK</span>
+    </a>
+
     <nav aria-label="Navegación principal">
-      <a href="#works" data-page="works" class="nav-link">WORKS</a>
+      <a href="#films" data-page="films" class="nav-link">WORKS</a>
       <a href="mailto:hola@labutik.com" class="nav-link">CONTACTO ↗</a>
     </nav>
   </header>
@@ -39,10 +42,18 @@
         <span id="reel-status">SHOWREEL</span>
       </div>
 
-      <div id="hero-error" class="hero-error" hidden>Estamos preparando el showreel.</div>
+      <div id="hero-error" class="hero-error" hidden>
+        Estamos preparando el showreel.
+      </div>
     </section>
 
-    <section id="works" class="page works-page">
+    <section id="films" class="page films-page">
+      <div class="films-heading">
+        <p class="eyebrow">SELECTED WORKS</p>
+        <h2>WORKS</h2>
+        <p class="films-intro">A selection of our creative productions.</p>
+      </div>
+
       <div id="film-grid" class="film-grid">
         <p class="loading">Cargando proyectos…</p>
       </div>
