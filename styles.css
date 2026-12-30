@@ -1,37 +1,377 @@
-/* CORRECCIÓN DEL SHOWREEL */
 
-#showreel {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  z-index: 0;
+* {
+  box-sizing: border-box;
 }
 
-.reel-layer {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  opacity: 0;
-  transition: opacity 1.5s ease;
+:root {
+  color-scheme: dark;
 }
 
-.reel-layer.visible {
-  opacity: 1;
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: #050505;
+  color: #f1f0ec;
+  font-family: "DM Sans", sans-serif;
 }
 
-.reel-layer iframe {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 100vw;
-  height: 56.25vw;
-  min-width: 177.78vh;
+body {
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* NAVEGACIÓN */
+
+.topbar {
+  height: 78px;
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 0 5vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #ffffff30;
+  background: rgba(5,5,5,.3);
+  backdrop-filter: blur(12px);
+}
+
+.wordmark {
+  font: 400 25px "Cormorant Garamond", serif;
+  letter-spacing: 2px;
+}
+
+.wordmark span {
+  font-size: 10px;
+  vertical-align: top;
+  margin-left: 3px;
+}
+
+nav {
+  display: flex;
+  gap: 34px;
+  align-items: center;
+}
+
+.nav-link {
+  font-size: 9px;
+  letter-spacing: 1.8px;
+  color: #c7c5bf;
+  transition: color .2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #fff;
+}
+
+/* PÁGINAS */
+
+.page {
+  display: none;
   min-height: 100vh;
-  transform: translate(-50%, -50%);
-  border: 0;
-  pointer-events: none;
+}
+
+.active-page {
+  display: block;
+}
+
+/* HOME */
+
+#home {
+  height: 100svh;
+  min-height: 550px;
+  position: relative;
+  overflow: hidden;
+  background: #050505;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.showreel,
+.reel-layer,
+.hero-overlay,
+.hero-bottom,
+.hero-error {
+  display: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  left: auto;
+  top: auto;
+  transform: none;
+  text-align: center;
+  width: 100%;
+  padding: 20px;
+}
+
+.eyebrow {
+  display: none;
+}
+
+h1 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(110px, 17vw, 245px);
+  font-weight: 300;
+  line-height: .85;
+  letter-spacing: .035em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+h1 span {
+  font-family: "DM Sans", sans-serif;
+  font-size: .09em;
+  font-weight: 300;
+  vertical-align: top;
+  letter-spacing: 0;
+  margin-left: 8px;
+}
+
+.tagline {
+  display: block;
+  margin-top: 38px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 5px;
+  color: #99958e;
+  text-transform: uppercase;
+}
+
+/* WORKS */
+
+.works-page,
+.films-page {
+  padding: 125px 5vw 90px;
+}
+
+/* CUADRÍCULA DE VÍDEOS */
+
+.film-grid {
+  display: grid;
+  grid-template-columns: repeat(6,minmax(0,1fr));
+  gap: 65px 16px;
+  align-items: start;
+}
+
+.film-card {
+  min-width: 0;
+  grid-column: auto !important;
+  margin-top: 0 !important;
+}
+
+/* CAJAS DE VÍDEOS */
+
+.film-thumb {
+  display: block;
+  position: relative;
+  width: 100%;
+  background: #000000;
+  overflow: hidden;
+}
+
+.film-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform .8s ease;
+  filter: brightness(.88);
+}
+
+.film-card:hover .film-thumb img {
+  transform: scale(1.035);
+  filter: brightness(1);
+}
+
+/* SIN ICONO DE REPRODUCCIÓN */
+
+.play-mark {
+  display: none;
+}
+
+/* NOMBRES DE LOS VÍDEOS */
+
+.film-title {
+  width: 100%;
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: .5px;
+  margin: 13px 0 0;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.loading {
+  font-size: 12px;
+  color: #aaa;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+  .film-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+}
+
+/* MÓVILES */
+
+@media(max-width:700px) {
+
+  .topbar {
+    height: 68px;
+    padding: 0 6vw;
+  }
+
+  .wordmark {
+    font-size: 23px;
+  }
+
+  nav {
+    gap: 20px;
+  }
+
+  .nav-link {
+    font-size: 8px;
+    letter-spacing: 1.3px;
+  }
+
+  h1 {
+    font-size: clamp(65px, 16vw, 115px);
+    letter-spacing: .025em;
+  }
+
+  .tagline {
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 28px;
+  }
+
+  .works-page,
+  .films-page {
+    padding: 110px 6vw 55px;
+  }
+
+  .film-grid {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+
+  .film-card,
+  .film-card:nth-child(n) {
+    grid-column: 1;
+    margin-top: 0;
+  }
+
+  .film-title {
+    font-size: 11px;
+  }
+}/* NUEVA IDENTIDAD LaButiK */
+
+.wordmark {
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.015em;
+}
+
+.hero-content h1 {
+  font-family: 'Jost', sans-serif;
+  font-size: clamp(110px, 17vw, 245px);
+  font-weight: 200;
+  letter-spacing: -0.055em;
+  color: #f1ede5;
+}
+
+.hero-content h1 span {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 0.09em;
+  vertical-align: top;
+}
+
+.tagline {
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.45em;
+  color: #aaa49a;
+}
+
+@media (max-width: 600px) {
+  .hero-content h1 {
+    font-size: clamp(65px, 16vw, 115px);
+  }
+
+  .tagline {
+    letter-spacing: 0.25em;
+  }
+}
+
+/* =================================
+   LABUTIK — EXPERIMENTAL IDENTITY
+   ================================= */
+
+.wordmark {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.07em;
+  color: #f1ede5;
+}
+
+.wordmark span {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.hero-content h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(110px, 17vw, 245px);
+  font-weight: 800;
+  letter-spacing: -0.085em;
+  line-height: 0.9;
+  color: #f1ede5;
+  text-transform: none;
+}
+
+.hero-content h1 span {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.09em;
+  font-weight: 400;
+  letter-spacing: 0;
+  vertical-align: top;
+  margin-left: 0.12em;
+}
+
+.tagline {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.42em;
+  color: #c5beb3;
+}
+
+.eyebrow {
+  letter-spacing: 0.24em;
+}
+
+@media (max-width: 600px) {
+  .hero-content h1 {
+    font-size: clamp(65px, 16vw, 115px);
+  }
+
+  .tagline {
+    letter-spacing: 0.22em;
+  }
 }
