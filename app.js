@@ -26,8 +26,8 @@ function startShowreel(items) {
 
   stage.innerHTML = "";
 
-  let currentLayer = null;
   let lastIndex = -1;
+  let currentImage = null;
 
   function showNext() {
     let index;
@@ -39,33 +39,30 @@ function startShowreel(items) {
     lastIndex = index;
 
     const item = usable[index];
-    const nextLayer = document.createElement("div");
-    nextLayer.className = "reel-layer";
-
-    const image = document.createElement("img");
-    image.src = item.thumbnail;
-    image.alt = "";
-    image.loading = "eager";
-
-    nextLayer.appendChild(image);
-    stage.appendChild(nextLayer);
+    const image = new Image();
 
     image.onload = () => {
-      requestAnimationFrame(() => {
-        nextLayer.classList.add("visible");
+      image.alt = "";
+      image.style.cssText = `
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      `;
 
-        if (currentLayer) {
-          const previousLayer = currentLayer;
-          previousLayer.classList.remove("visible");
+      if (currentImage) {
+        currentImage.remove();
+      }
 
-          setTimeout(() => previousLayer.remove(), 450);
-        }
-
-        currentLayer = nextLayer;
-      });
+      stage.appendChild(image);
+      currentImage = image;
     };
 
-    image.onerror = () => nextLayer.remove();
+    image.onerror = () => {};
+
+    image.src = item.thumbnail;
 
     document.getElementById("reel-status").textContent =
       `SHOWREEL · ${String(index + 1).padStart(2, "0")}/${String(usable.length).padStart(2, "0")}`;
@@ -77,7 +74,7 @@ function startShowreel(items) {
     clearInterval(reelTimer);
   }
 
-  reelTimer = setInterval(showNext, 700);
+  reelTimer = setInterval(showNext, 200);
 }
 
 function renderFilms(items) {
