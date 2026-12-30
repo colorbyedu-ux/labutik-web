@@ -26,13 +26,20 @@ function startShowreel(items) {
 
   stage.innerHTML = "";
 
-  let index = 0;
   let currentLayer = null;
+  let lastIndex = -1;
 
   function showNext() {
-    const item = usable[index % usable.length];
-    const nextLayer = document.createElement("div");
+    let index;
 
+    do {
+      index = Math.floor(Math.random() * usable.length);
+    } while (usable.length > 1 && index === lastIndex);
+
+    lastIndex = index;
+
+    const item = usable[index];
+    const nextLayer = document.createElement("div");
     nextLayer.className = "reel-layer";
 
     const image = document.createElement("img");
@@ -51,23 +58,17 @@ function startShowreel(items) {
           const previousLayer = currentLayer;
           previousLayer.classList.remove("visible");
 
-          setTimeout(() => {
-            previousLayer.remove();
-          }, 750);
+          setTimeout(() => previousLayer.remove(), 450);
         }
 
         currentLayer = nextLayer;
       });
     };
 
-    image.onerror = () => {
-      nextLayer.remove();
-    };
-
-    index = (index + 1) % usable.length;
+    image.onerror = () => nextLayer.remove();
 
     document.getElementById("reel-status").textContent =
-      `SHOWREEL · ${String(index).padStart(2, "0")}/${String(usable.length).padStart(2, "0")}`;
+      `SHOWREEL · ${String(index + 1).padStart(2, "0")}/${String(usable.length).padStart(2, "0")}`;
   }
 
   showNext();
@@ -76,7 +77,7 @@ function startShowreel(items) {
     clearInterval(reelTimer);
   }
 
-  reelTimer = setInterval(showNext, 1800);
+  reelTimer = setInterval(showNext, 700);
 }
 
 function renderFilms(items) {
