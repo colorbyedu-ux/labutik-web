@@ -4,53 +4,57 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="LaButiK — Creative Color Studio">
-  <title>LaButiK® — Color Is The Feeling</title>
+  <meta name="description" content="LaBuTiK — Independent Creative Production">
+  <title>LaBuTiK — Color Is The Feeling</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/styles.css">
 </head>
 
 <body>
-  <header class="topbar">
-    <a class="wordmark" href="#works" data-page="works">LaButiK<span>®</span></a>
+  <main class="hero">
 
-    <nav aria-label="Navegación principal">
-      <a href="#works" data-page="works" class="nav-link">WORKS</a>
-      <a href="mailto:hola@labutik.com" class="nav-link">CONTACTO ↗</a>
-    </nav>
-  </header>
+    <div class="video-stage" id="video-stage" aria-hidden="true"></div>
 
-  <main>
-    <section id="home" class="page active-page">
-      <div id="showreel" class="showreel" aria-hidden="true"></div>
-      <div class="hero-overlay"></div>
+    <div class="hero-shade"></div>
 
-      <div class="hero-content">
-        <p class="eyebrow">INDEPENDENT CREATIVE PRODUCTION</p>
-        <h1>LaButiK<span>®</span></h1>
-        <p class="tagline">COLOR IS THE FEELING.</p>
-      </div>
+    <header class="topbar">
+      <a class="wordmark" href="/">
+        <span class="logo-la">La</span><span class="logo-butik">BuTiK</span>
+      </a>
 
-      <div class="hero-bottom">
-        <span>MADRID · WORLDWIDE</span>
-        <span id="reel-status">SHOWREEL</span>
-      </div>
+      <span class="descriptor">INDEPENDENT CREATIVE PRODUCTION</span>
 
-      <div id="hero-error" class="hero-error" hidden>
-        Estamos preparando el showreel.
-      </div>
-    </section>
+      <a class="contact" href="mailto:hola@labutik.com">CONTACTO ↗</a>
+    </header>
 
-    <section id="works" class="page works-page">
-      <div id="film-grid" class="film-grid">
-        <p class="loading">Cargando proyectos…</p>
-      </div>
-    </section>
+    <div class="hero-copy">
+
+      <p class="eyebrow">INDEPENDENT CREATIVE PRODUCTION</p>
+
+      <h1>
+        <span class="logo-la">La</span><span class="logo-butik">BuTiK</span>
+      </h1>
+
+      <p class="hero-sub">COLOR IS THE FEELING.</p>
+
+      <a class="round-link" href="#works">
+        DISCOVER OUR WORKS <span>↗</span>
+      </a>
+
+    </div>
+
+    <div class="hero-foot">
+      <span>MADRID · WORLDWIDE</span>
+      <span id="project-label">SHOWREEL</span>
+    </div>
+
+    <div class="sound-note">SHOWREEL · SOUND OFF</div>
+
   </main>
 
   <script src="/app.js"></script>
