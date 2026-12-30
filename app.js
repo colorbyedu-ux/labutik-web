@@ -1,3 +1,4 @@
+
 let videos = [];
 let reelTimer = null;
 let reelIndex = 0;
@@ -16,40 +17,66 @@ function vimeoId(url) {
 
 function startShowreel(items) {
   const stage = document.getElementById("showreel");
-  const usable = items.filter(item => vimeoId(item.url));
+  const usable = items.filter(item => item.thumbnail);
 
   if (!usable.length) {
     document.getElementById("hero-error").hidden = false;
     return;
   }
 
+  stage.innerHTML = "";
+
+  let index = 0;
+  let currentLayer = null;
+
   function showNext() {
-    const item = usable[reelIndex % usable.length];
-    const id = vimeoId(item.url);
-    const layer = document.createElement("div");
-    layer.className = "reel-layer";
+    const item = usable[index % usable.length];
+    const nextLayer = document.createElement("div");
 
-    const iframe = document.createElement("iframe");
-    iframe.src = `https://player.vimeo.com/video/${id}?background=1&autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0&autopause=0`;
-    iframe.allow = "autoplay; fullscreen; picture-in-picture";
-    iframe.title = "Showreel LABUTIK";
+    nextLayer.className = "reel-layer";
 
-    layer.appendChild(iframe);
-    stage.appendChild(layer);
+    const image = document.createElement("img");
+    image.src = item.thumbnail;
+    image.alt = "";
+    image.loading = "eager";
 
-    requestAnimationFrame(() => layer.classList.add("visible"));
+    nextLayer.appendChild(image);
+    stage.appendChild(nextLayer);
 
-    const previous = stage.querySelectorAll(".reel-layer:not(:last-child)");
-    setTimeout(() => previous.forEach(node => node.remove()), 1800);
+    image.onload = () => {
+      requestAnimationFrame(() => {
+        nextLayer.classList.add("visible");
 
-    reelIndex = (reelIndex + 1) % usable.length;
+        if (currentLayer) {
+          const previousLayer = currentLayer;
+          previousLayer.classList.remove("visible");
+
+          setTimeout(() => {
+            previousLayer.remove();
+          }, 750);
+        }
+
+        currentLayer = nextLayer;
+      });
+    };
+
+    image.onerror = () => {
+      nextLayer.remove();
+    };
+
+    index = (index + 1) % usable.length;
 
     document.getElementById("reel-status").textContent =
-      `SHOWREEL · ${String(reelIndex).padStart(2, "0")}/${String(usable.length).padStart(2, "0")}`;
+      `SHOWREEL · ${String(index).padStart(2, "0")}/${String(usable.length).padStart(2, "0")}`;
   }
 
   showNext();
-  if (usable.length > 1) reelTimer = setInterval(showNext, 18000);
+
+  if (reelTimer) {
+    clearInterval(reelTimer);
+  }
+
+  reelTimer = setInterval(showNext, 1800);
 }
 
 function renderFilms(items) {
