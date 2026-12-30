@@ -1,79 +1,373 @@
-
 /* =================================
-   LaBuTiK — BRAND IDENTITY
+   LaBuTiK — BASE
    ================================= */
 
-/* LOGOTIPO PRINCIPAL */
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: #050505;
+  color: #f1f0ec;
+  font-family: "DM Sans", sans-serif;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* =================================
+   NAVEGACIÓN
+   ================================= */
+
+.topbar {
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 27px 5vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(
+    to bottom,
+    rgba(5, 5, 5, .75),
+    transparent
+  );
+}
+
+.topbar .wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+  gap: 0;
+  font-size: 25px;
+  line-height: 1;
+}
+
+.logo-la {
+  font-family: "GFS Didot", Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -.08em;
+  color: #e8dfd2;
+}
+
+.logo-butik {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  letter-spacing: -.075em;
+  color: #e8dfd2;
+}
+
+.topbar nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-link {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #d5d0c8;
+  transition: opacity .3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  opacity: .55;
+}
+
+/* =================================
+   SISTEMA DE PÁGINAS
+   ================================= */
+
+.page {
+  display: none;
+  min-height: 100vh;
+}
+
+.active-page {
+  display: block;
+}
+
+/* =================================
+   PORTADA
+   ================================= */
+
+#home {
+  height: 100svh;
+  min-height: 550px;
+  position: relative;
+  overflow: hidden;
+  background: #050505;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.showreel {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #050505;
+}
+
+.reel-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+  overflow: hidden;
+}
+
+.reel-layer.visible {
+  opacity: 1;
+}
+
+.reel-layer iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 56.25vw;
+  min-width: 177.78vh;
+  min-height: 100vh;
+  transform: translate(-50%, -50%);
+  border: 0;
+  pointer-events: none;
+}
+
+.hero-overlay {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(0, 0, 0, .48);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding: 20px;
+  text-align: center;
+}
+
+.eyebrow {
+  display: block;
+  margin: 0 0 25px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .24em;
+  color: #c5beb3;
+}
+
 .hero-content h1 {
   display: flex;
   align-items: baseline;
   justify-content: center;
   gap: 0;
   white-space: nowrap;
-  line-height: 0.88;
-  margin: 30px 0;
+  line-height: .88;
+  margin: 20px 0;
   font-size: clamp(100px, 16vw, 230px);
-}
-
-/* LA — SERIF EDITORIAL */
-.logo-la {
-  font-family: 'GFS Didot', serif;
   font-weight: 700;
-  font-size: 1em;
-  letter-spacing: -0.09em;
-  color: #e8dfd2;
 }
 
-/* BUTIK — GEOMÉTRICA Y BOLD */
-.logo-butik {
-  font-family: 'Space Grotesk', sans-serif;
+.hero-content h1 .logo-la {
+  font-family: "GFS Didot", Georgia, serif;
   font-weight: 700;
-  letter-spacing: -0.085em;
-  color: #e8dfd2;
+  letter-spacing: -.09em;
 }
 
-/* TEXTO SUPERIOR */
-.hero-content .eyebrow {
-  font-family: 'DM Sans', sans-serif;
-  font-weight: 600;
-  letter-spacing: 0.24em;
-  color: #c5beb3;
+.hero-content h1 .logo-butik {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  letter-spacing: -.085em;
 }
 
-/* LEMA */
-.hero-content .tagline {
-  font-family: 'DM Sans', sans-serif;
+.tagline {
+  display: block;
+  margin: 30px 0 0;
+  font-family: "DM Sans", sans-serif;
   font-size: clamp(20px, 2.5vw, 34px);
   font-weight: 600;
-  letter-spacing: 0.22em;
+  letter-spacing: .22em;
   color: #c5beb3;
-  margin-top: 30px;
+  text-transform: uppercase;
 }
 
-/* MARCA DEL MENÚ */
-.topbar .wordmark {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0;
-  white-space: nowrap;
+.hero-bottom {
+  display: flex;
+  position: absolute;
+  z-index: 3;
+  left: 5vw;
+  right: 5vw;
+  bottom: 28px;
+  justify-content: space-between;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: #c5beb3;
 }
 
-.topbar .wordmark .logo-la {
-  font-size: 1em;
+.hero-error {
+  position: absolute;
+  z-index: 4;
+  bottom: 65px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: #c5beb3;
+  font-size: 11px;
+  letter-spacing: 1px;
 }
 
-.topbar .wordmark .logo-butik {
-  font-size: 1em;
+/* =================================
+   WORKS
+   ================================= */
+
+.works-page,
+.films-page {
+  padding: 125px 5vw 90px;
+  background: #050505;
 }
 
-/* MÓVIL */
-@media (max-width: 600px) {
+.film-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 65px 16px;
+  align-items: start;
+}
+
+.film-card {
+  min-width: 0;
+  grid-column: auto;
+  margin-top: 0;
+}
+
+.film-thumb {
+  display: block;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #111;
+}
+
+.film-thumb iframe {
+  display: block;
+}
+
+.film-title {
+  width: 100%;
+  margin: 13px 0 0;
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: .5px;
+  text-align: center;
+  text-transform: uppercase;
+  color: #e8dfd2;
+}
+
+.loading {
+  font-size: 12px;
+  color: #aaa;
+}
+
+/* =================================
+   TABLET
+   ================================= */
+
+@media (max-width: 1000px) {
+  .film-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .hero-content h1 {
-    font-size: clamp(52px, 12vw, 90px);
+    font-size: clamp(90px, 16vw, 170px);
+  }
+}
+
+/* =================================
+   MÓVIL
+   ================================= */
+
+@media (max-width: 600px) {
+  .topbar {
+    padding: 22px 6vw;
+  }
+
+  .topbar .wordmark {
+    font-size: 21px;
+  }
+
+  .topbar nav {
+    gap: 17px;
+  }
+
+  .nav-link {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .hero-content {
+    padding: 15px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(48px, 12vw, 76px);
+    margin: 20px 0;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: .16em;
   }
 
   .hero-content .tagline {
     font-size: 15px;
-    letter-spacing: 0.14em;
+    letter-spacing: .14em;
+    margin-top: 24px;
+  }
+
+  .hero-bottom {
+    left: 6vw;
+    right: 6vw;
+    bottom: 20px;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .works-page,
+  .films-page {
+    padding: 105px 6vw 60px;
+  }
+
+  .film-grid {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+
+  .film-title {
+    font-size: 10px;
   }
 }
