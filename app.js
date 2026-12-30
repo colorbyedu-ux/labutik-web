@@ -49,6 +49,8 @@ function startShowreel(items) {
         width: 100%;
         height: 100%;
         object-fit: cover;
+        object-position: center center;
+        transform: scale(1.12);
         display: block;
       `;
 
