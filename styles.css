@@ -374,4 +374,82 @@ h1 span {
   .tagline {
     letter-spacing: 0.22em;
   }
+} 
+/* =================================
+   LaBuTiK — NEW BRAND IDENTITY
+   ================================= */
+
+/* LOGOTIPO PRINCIPAL */
+.hero-content h1 {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0;
+  white-space: nowrap;
+  line-height: 0.95;
+  margin: 20px 0;
 }
+
+/* LA — SERIF EDITORIAL */
+.logo-la {
+  font-family: 'GFS Didot', serif;
+  font-weight: 700;
+  font-size: 1em;
+  letter-spacing: -0.09em;
+  color: #e8dfd2;
+}
+
+/* BUTIK — GEOMÉTRICA Y BOLD */
+.logo-butik {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.085em;
+  color: #e8dfd2;
+}
+
+/* TEXTO SUPERIOR */
+.hero-content .eyebrow {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: #c5beb3;
+}
+
+/* LEMA */
+.hero-content .tagline {
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(20px, 2.5vw, 34px);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: #c5beb3;
+  margin-top: 30px;
+}
+
+/* MARCA DEL MENÚ */
+.topbar .wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0;
+  white-space: nowrap;
+}
+
+.topbar .wordmark .logo-la {
+  font-size: 1em;
+}
+
+.topbar .wordmark .logo-butik {
+  font-size: 1em;
+}
+
+/* MÓVIL */
+@media (max-width: 600px) {
+  .hero-content .tagline {
+    font-size: 15px;
+    letter-spacing: 0.14em;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(42px, 12vw, 76px);
+  }
+}
+
