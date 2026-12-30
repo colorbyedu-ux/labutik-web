@@ -25,9 +25,10 @@ function startShowreel(items) {
   }
 
   stage.innerHTML = "";
+  stage.style.position = "relative";
+  stage.style.overflow = "hidden";
 
   let lastIndex = -1;
-  let currentImage = null;
 
   function showNext() {
     let index;
@@ -42,41 +43,65 @@ function startShowreel(items) {
     const image = new Image();
 
     image.onload = () => {
+      const frame = document.createElement("div");
+
+      frame.style.cssText = `
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      `;
+
+      const background = new Image();
+      background.src = item.thumbnail;
+      background.alt = "";
+      background.style.cssText = `
+        position: absolute;
+        inset: -8%;
+        width: 116%;
+        height: 116%;
+        object-fit: cover;
+        object-position: center;
+        filter: blur(28px) brightness(0.65);
+        transform: scale(1.08);
+      `;
+
       image.alt = "";
       image.style.cssText = `
         position: absolute;
         inset: 0;
         width: 100%;
         height: 100%;
-        object-fit: cover;
+        object-fit: contain;
         object-position: center center;
-        transform: scale(1.12);
+        transform: scale(1.08);
         display: block;
       `;
 
-      if (currentImage) {
-        currentImage.remove();
-      }
+      frame.appendChild(background);
+      frame.appendChild(image);
 
-      stage.appendChild(image);
-      currentImage = image;
+      stage.replaceChildren(frame);
+
+      document.getElementById("reel-status").textContent =
+        `SHOWREEL · ${String(index + 1).padStart(2, "0")}/${String(usable.length).padStart(2, "0")}`;
+
+      reelTimer = setTimeout(showNext, 1200);
     };
 
-    image.onerror = () => {};
+    image.onerror = () => {
+      reelTimer = setTimeout(showNext, 1200);
+    };
 
     image.src = item.thumbnail;
+  }
 
-    document.getElementById("reel-status").textContent =
-      `SHOWREEL · ${String(index + 1).padStart(2, "0")}/${String(usable.length).padStart(2, "0")}`;
+  if (reelTimer) {
+    clearTimeout(reelTimer);
   }
 
   showNext();
-
-  if (reelTimer) {
-    clearInterval(reelTimer);
-  }
-
-  reelTimer = setInterval(showNext, 200);
 }
 
 function renderFilms(items) {
