@@ -318,3 +318,60 @@ h1 span {
     letter-spacing: 0.25em;
   }
 }
+
+/* =================================
+   LABUTIK — EXPERIMENTAL IDENTITY
+   ================================= */
+
+.wordmark {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.07em;
+  color: #f1ede5;
+}
+
+.wordmark span {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.hero-content h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(110px, 17vw, 245px);
+  font-weight: 800;
+  letter-spacing: -0.085em;
+  line-height: 0.9;
+  color: #f1ede5;
+  text-transform: none;
+}
+
+.hero-content h1 span {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.09em;
+  font-weight: 400;
+  letter-spacing: 0;
+  vertical-align: top;
+  margin-left: 0.12em;
+}
+
+.tagline {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.42em;
+  color: #c5beb3;
+}
+
+.eyebrow {
+  letter-spacing: 0.24em;
+}
+
+@media (max-width: 600px) {
+  .hero-content h1 {
+    font-size: clamp(65px, 16vw, 115px);
+  }
+
+  .tagline {
+    letter-spacing: 0.22em;
+  }
+}
